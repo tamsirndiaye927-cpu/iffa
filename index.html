@@ -1,0 +1,52 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Iffa</title>
+<meta name="claude:search" content="Iffa est une application de suivi personnel en français. On y compte ses jours tenus, on écrit ses raisons et on ouvre une aide d'urgence avec un minuteur quand la tentation monte.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#123c36">
+<style>
+:root{--bg:#eef4f1;--fg:#12302b;--card:#fff;--main:#123c36;--on:#fff;--gold:#c8952c;--soft:#d5e4de;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1f1c;--fg:#e4efeb;--card:#163029;--main:#8fd3bf;--on:#0d1f1c;--soft:#26453d;color-scheme:dark}}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:20px 20px 100px}h1,h2{font-family:Georgia,serif;margin:0 0 8px}h2{font-size:1.15rem}
+section{background:var(--card);border-radius:18px;padding:16px;margin-top:14px}[hidden]{display:none!important}
+button,select{font:inherit;font-weight:600;width:100%;padding:12px;margin-top:8px;border-radius:12px;border:2px solid var(--main);background:var(--main);color:var(--on)}
+.alt,select{background:none;color:var(--main)}textarea{width:100%;min-height:80px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--soft);border-radius:10px;padding:8px}
+.hero{text-align:center;border:3px solid var(--gold);border-radius:999px 999px 18px 18px;padding:44px 16px 18px}#n{font:700 6rem/1 Georgia,serif;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.grid i{aspect-ratio:1;border-radius:6px;background:var(--soft);font:12px/1 system-ui;display:grid;place-items:center}.grid i.on{background:var(--gold);color:#12302b}
+#orb{width:140px;height:140px;border-radius:50%;background:var(--gold);margin:16px auto;animation:br 10s ease-in-out infinite}@keyframes br{0%,100%{transform:scale(.6)}40%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#orb{animation:none}}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card)}nav button{margin:0;border:0;background:none;color:var(--fg);padding:10px 2px}nav button[aria-current=true]{background:var(--main);color:var(--on)}
+.ar{font-size:1.3rem;text-align:right}
+</style></head><body><main>
+<h1>Iffa</h1>
+<div id="v0">
+<div class="hero"><div id="n">0</div><div>jours d’affilée</div><small id="best"></small></div>
+<button id="sos">J’ai une tentation maintenant</button>
+<section id="aide" hidden><h2>Respire, puis bouge</h2><div id="orb"></div><div id="t" style="text-align:center;font-size:2rem">3:00</div><p>Inspire quand le cercle grandit, expire quand il rétrécit. Sors de la pièce, fais tes ablutions, appelle quelqu’un.</p></section>
+<section><h2>Aujourd’hui</h2><button id="ok">J’ai tenu aujourd’hui</button><button class="alt" id="ko">J’ai rechuté</button><p id="msg" role="status"></p></section>
+<section><p class="ar" lang="ar" dir="rtl">وَلَا تَقْرَبُوا الزِّنَا ۖ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا</p><small>Sourate 17:32 : ne pas même s’approcher de la zina (formulation simple).</small></section>
+</div>
+<div id="v1" hidden><section><h2>Programme de 40 jours</h2><p id="task"></p><div class="grid" id="g"></div></section></div>
+<div id="v2" hidden><section><h2>Ce qui me fragilise</h2><select id="trig" aria-label="Déclencheur"><option>Solitude</option><option>Téléphone la nuit</option><option>Ennui</option><option>Stress</option><option>Fréquentation</option></select><button id="add">Noter ce déclencheur</button><div id="stats"></div></section>
+<section><h2>Mes raisons</h2><textarea id="why" aria-label="Mes raisons" placeholder="Pourquoi je veux tenir…"></textarea></section>
+<section><small>Tes données restent sur cet appareil.</small><button class="alt" id="del">Effacer mes données</button></section></div>
+</main><nav><button data-v="0" aria-current="true">Accueil</button><button data-v="1">Parcours</button><button data-v="2">Journal</button></nav>
+<script>
+const $=i=>document.getElementById(i),base=()=>({n:0,best:0,d:"",why:"",days:[],tr:{}});let s=base();
+try{Object.assign(s,JSON.parse(localStorage.getItem("iffa")||"{}"))}catch(e){}
+const tasks=["Charge ton téléphone hors de la chambre.","Fais chaque prière à l’heure.","Fais 20 minutes de sport.","Supprime un contact ou un compte qui te tire vers le bas.","Lis quelques pages du Coran.","Passe un moment en famille.","Jeûne si ta santé le permet, ou fais une invocation sincère.","Parle à une personne de confiance."];
+function show(){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(s.d&&s.d!==td&&s.d!==y)s.n=0;s.best=Math.max(s.best,s.n);
+$("n").textContent=s.n;$("best").textContent="Record : "+s.best;$("why").value=s.why;
+const k=Math.min(s.days.length,40);$("task").textContent=k<40?"Prochaine action : "+tasks[k%tasks.length]:"Parcours terminé. Continue.";
+$("g").innerHTML=Array.from({length:40},(_,i)=>`<i class="${i<k?"on":""}">${i+1}</i>`).join("");
+$("stats").innerHTML=Object.entries(s.tr).sort((a,b)=>b[1]-a[1]).map(([a,b])=>`<p>${a} : ${b} fois</p>`).join("")||"<p>Note un déclencheur pour voir ce qui revient le plus.</p>";
+try{localStorage.setItem("iffa",JSON.stringify(s))}catch(e){}}
+$("why").oninput=e=>{s.why=e.target.value;show()};
+$("ok").onclick=()=>{const d=new Date().toDateString();if(s.d===d){$("msg").textContent="Déjà noté. Reviens demain.";return}s.d=d;s.n++;if(!s.days.includes(d))s.days.push(d);$("msg").textContent="Jour noté. Continue.";show()};
+$("ko").onclick=()=>{s.n=0;s.d="";$("msg").textContent="Une chute n’est pas la fin. Repends-toi et recommence. Note le déclencheur dans le Journal.";show()};
+$("add").onclick=()=>{const v=$("trig").value;s.tr[v]=(s.tr[v]||0)+1;show()};
+let sure=false;$("del").onclick=()=>{if(!sure){sure=true;$("del").textContent="Appuie encore pour confirmer";return}sure=false;s=base();$("del").textContent="Effacer mes données";show()};
+let iv;$("sos").onclick=()=>{$("aide").hidden=false;let r=180;clearInterval(iv);iv=setInterval(()=>{r--;$("t").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");if(!r){clearInterval(iv);$("t").textContent="Bien joué."}},1000)};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>{x.setAttribute("aria-current",x===b);$("v"+x.dataset.v).hidden=x!==b});scrollTo(0,0)});
+show();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
