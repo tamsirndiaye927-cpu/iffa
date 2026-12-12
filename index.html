@@ -1,52 +1,82 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Iffa</title>
-<meta name="claude:search" content="Iffa est une application de suivi personnel en français. On y compte ses jours tenus, on écrit ses raisons et on ouvre une aide d'urgence avec un minuteur quand la tentation monte.">
+<meta name="claude:search" content="Iffa est une application musulmane en français : horaires de prière et qibla, lecture du Coran en arabe, douas, tasbih et suivi personnel des jours tenus. Elle ressemble à Muslim Pro.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#123c36">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#241c5c">
 <style>
-:root{--bg:#eef4f1;--fg:#12302b;--card:#fff;--main:#123c36;--on:#fff;--gold:#c8952c;--soft:#d5e4de;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1f1c;--fg:#e4efeb;--card:#163029;--main:#8fd3bf;--on:#0d1f1c;--soft:#26453d;color-scheme:dark}}
-*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:480px;margin:auto;padding:20px 20px 100px}h1,h2{font-family:Georgia,serif;margin:0 0 8px}h2{font-size:1.15rem}
-section{background:var(--card);border-radius:18px;padding:16px;margin-top:14px}[hidden]{display:none!important}
-button,select{font:inherit;font-weight:600;width:100%;padding:12px;margin-top:8px;border-radius:12px;border:2px solid var(--main);background:var(--main);color:var(--on)}
-.alt,select{background:none;color:var(--main)}textarea{width:100%;min-height:80px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--soft);border-radius:10px;padding:8px}
-.hero{text-align:center;border:3px solid var(--gold);border-radius:999px 999px 18px 18px;padding:44px 16px 18px}#n{font:700 6rem/1 Georgia,serif;color:var(--main)}
-.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.grid i{aspect-ratio:1;border-radius:6px;background:var(--soft);font:12px/1 system-ui;display:grid;place-items:center}.grid i.on{background:var(--gold);color:#12302b}
-#orb{width:140px;height:140px;border-radius:50%;background:var(--gold);margin:16px auto;animation:br 10s ease-in-out infinite}@keyframes br{0%,100%{transform:scale(.6)}40%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){#orb{animation:none}}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card)}nav button{margin:0;border:0;background:none;color:var(--fg);padding:10px 2px}nav button[aria-current=true]{background:var(--main);color:var(--on)}
-.ar{font-size:1.3rem;text-align:right}
+:root{--bg:#f3f1fc;--fg:#1f1a45;--card:#fff;--main:#4a3aa8;--on:#fff;--gold:#8b76e8;--soft:#e6e1f8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#130f2b;--fg:#ece9fb;--card:#1f1942;--main:#b4a3ff;--on:#16102f;--soft:#30285e;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:480px;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(96px + env(safe-area-inset-bottom,0px))}
+h2{font-size:1.1rem;margin:4px 0 10px}
+.hero{background:linear-gradient(160deg,#5341b8,#1d1650);color:#fff;text-align:center;border-radius:160px 160px 24px 24px;padding:44px 16px 20px}.hero .ar{color:#fff}.hero b{display:block;font:700 3.2rem/1.1 Georgia,serif;color:#d9d0ff}
+section{background:var(--card);border-radius:20px;padding:14px;margin-top:12px;box-shadow:0 4px 16px #0001}
+.row{display:flex;justify-content:space-between;padding:11px 12px;border-radius:12px}.row.on{background:var(--soft);font-weight:700}
+button,select,input{font:inherit;width:100%;padding:13px;margin-top:8px;border-radius:30px;border:0;background:var(--main);color:var(--on)}
+.alt,select,.item{background:var(--soft);color:var(--fg)}.item{text-align:left}
+.ar{font:1.7rem/2.3 "Amiri","Scheherazade New",serif;text-align:right;direction:rtl;margin:6px 0}
+#bead{width:230px;height:230px;border-radius:50%;display:block;margin:18px auto;font:700 4.5rem Georgia,serif;border:12px solid var(--gold)}
+textarea{width:100%;min-height:70px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--soft);border-radius:12px;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.grid i{aspect-ratio:1;border-radius:8px;background:var(--soft);font:12px system-ui;display:grid;place-items:center}.grid i.on{background:var(--gold);color:#10241f}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;background:var(--card);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px #0002}nav button{margin:0;padding:6px 0;background:none;color:var(--fg);font-size:.75rem}nav span{display:block;font-size:1.4rem}nav [aria-current=true]{background:var(--soft)}
+.ph{font-style:italic;color:var(--main);margin:4px 0}.fr{margin:4px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--soft)}.src{font-size:.8rem}
+input{border:1px solid var(--gold);background:var(--card);color:var(--fg)}h1{font-size:2.6rem;margin:0;color:var(--main);text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiles button{background:var(--card);color:var(--fg);border-radius:20px;border:1px solid var(--soft);padding:14px 2px}.tiles span{display:block;font-size:1.8rem}
+#ring{width:150px;height:150px;border-radius:50%;margin:0 auto;display:grid;place-items:center}#ring div{width:126px;height:126px;border-radius:50%;background:#241c5c;color:#fff;display:grid;place-content:center}#ring b{font-size:2.6rem}
+.big{font-size:2.4rem;text-align:center}progress{width:100%;height:14px;accent-color:var(--main)}
 </style></head><body><main>
-<h1>Iffa</h1>
-<div id="v0">
-<div class="hero"><div id="n">0</div><div>jours d’affilée</div><small id="best"></small></div>
-<button id="sos">J’ai une tentation maintenant</button>
-<section id="aide" hidden><h2>Respire, puis bouge</h2><div id="orb"></div><div id="t" style="text-align:center;font-size:2rem">3:00</div><p>Inspire quand le cercle grandit, expire quand il rétrécit. Sors de la pièce, fais tes ablutions, appelle quelqu’un.</p></section>
-<section><h2>Aujourd’hui</h2><button id="ok">J’ai tenu aujourd’hui</button><button class="alt" id="ko">J’ai rechuté</button><p id="msg" role="status"></p></section>
-<section><p class="ar" lang="ar" dir="rtl">وَلَا تَقْرَبُوا الزِّنَا ۖ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا</p><small>Sourate 17:32 : ne pas même s’approcher de la zina (formulation simple).</small></section>
-</div>
-<div id="v1" hidden><section><h2>Programme de 40 jours</h2><p id="task"></p><div class="grid" id="g"></div></section></div>
-<div id="v2" hidden><section><h2>Ce qui me fragilise</h2><select id="trig" aria-label="Déclencheur"><option>Solitude</option><option>Téléphone la nuit</option><option>Ennui</option><option>Stress</option><option>Fréquentation</option></select><button id="add">Noter ce déclencheur</button><div id="stats"></div></section>
-<section><h2>Mes raisons</h2><textarea id="why" aria-label="Mes raisons" placeholder="Pourquoi je veux tenir…"></textarea></section>
-<section><small>Tes données restent sur cet appareil.</small><button class="alt" id="del">Effacer mes données</button></section></div>
-</main><nav><button data-v="0" aria-current="true">Accueil</button><button data-v="1">Parcours</button><button data-v="2">Journal</button></nav>
+<div id="home"><h1>☪ Iffa</h1><p style="text-align:center;margin:0">Ton compagnon au quotidien</p><svg viewBox="0 0 200 60" width="100%" aria-hidden="true" fill="var(--gold)"><path d="M0 60V50h30V20l4-10 4 10v30h22V42q0-18 24-22V8h2v12q24 4 24 22v8h22V30q14-18 28 0v20h40v10z"/></svg><p>Assalamou aleykoum</p><div class="hero" style="border-radius:24px;padding:18px">Verset à méditer<p class="ar" style="text-align:center">إِنَّ مَعَ الْعُسْرِ يُسْرًا</p>Avec la difficulté vient la facilité.<br><small>Coran 94:6</small></div><section id="mini"></section><h2>Accès rapide</h2><div class="tiles"><button data-go="priere"><span>🕌</span>Prière</button><button data-go="coran"><span>📖</span>Coran</button><button data-go="douas"><span>🤲</span>Douas</button><button data-go="tasbih"><span>📿</span>Tasbih</button><button data-go="omra"><span>🕋</span>Omra</button><button data-go="ramadan"><span>🌙</span>Ramadan</button></div></div>
+<div id="habits" hidden><div class="hero"><div id="ring"><div><b id="streak"></b>jours de suite</div></div>Mes habitudes du jour</div><div id="hlist"></div></div>
+<div id="omra" hidden><h2>Épargne Omra</h2><section><div class="big">🕋</div><div class="big" id="saved"></div><progress id="bar" max="100" aria-label="Progression"></progress><p id="left"></p><label>Objectif (FCFA)<input id="goal" type="number" min="0"></label><label>Nouveau versement (FCFA)<input id="amt" type="number" min="0"></label><button id="addm">Ajouter le versement</button><small>Simple carnet de suivi : aucun argent n’est encaissé.</small></section></div>
+<div id="ramadan" hidden><h2>Ramadan</h2><section>Fin du suhoor (Fajr)<div class="big" id="suh"></div></section><section>Iftar (Maghrib)<div class="big" id="ift"></div></section><section><h2>Doua de la rupture</h2><p class="ar">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</p><p class="ph">Dhahaba dh-dhama’ou wabtallati l-’ouroûqou wa thabata l-ajrou in châ’a Llâh</p>La soif est partie, les veines sont abreuvées et la récompense est acquise, si Allah le veut.</section></div>
+<div id="priere" hidden><div class="hero"><div id="next"></div><b id="count"></b><div id="date"></div></div>
+<select id="city" aria-label="Ville"></select><section id="times"></section>
+<section><div id="qibla"></div><button id="notif">Activer les alertes (application ouverte)</button><button class="alt" id="ics">Ajouter 30 jours de rappels à l’agenda</button><small>Calcul : Fajr 18°, Isha 17°. Compare avec ta mosquée.</small></section></div>
+<div id="coran" hidden><h2>Le Saint Coran</h2><div id="list"></div><div id="surah" hidden><button class="alt" id="back">Retour aux sourates</button><section id="ayahs"></section></div></div>
+<div id="douas" hidden><h2>Douas</h2><div id="dlist"></div></div>
+<div id="tasbih" hidden><h2>Tasbih</h2><select id="dhikr" aria-label="Dhikr"><option>سُبْحَانَ اللَّهِ · Soubhâna Llâh — Gloire à Allah</option><option>الْحَمْدُ لِلَّهِ · Al-hamdou lillâh — Louange à Allah</option><option>اللَّهُ أَكْبَرُ · Allâhou akbar — Allah est le plus grand</option><option>أَسْتَغْفِرُ اللَّهَ · Astaghfirou Llâh — Je demande pardon à Allah</option></select><button id="bead">0</button><button class="alt" id="zero">Remettre à zéro</button></div>
+<div id="iffa" hidden><div class="hero"><b id="n">0</b>jours tenus <div id="best"></div></div><button id="sos">J’ai une tentation maintenant</button><section id="aide" hidden><h2>Tiens 3 minutes : <span id="t"></span></h2>Sors de la pièce, laisse le téléphone, fais tes ablutions, appelle quelqu’un.</section><button id="ok">J’ai tenu aujourd’hui</button><button class="alt" id="ko">J’ai rechuté</button><p id="msg" role="status"></p><section><h2>Parcours de 40 jours</h2><p id="task"></p><div class="grid" id="g"></div></section><section><h2>Mes raisons</h2><textarea id="why" aria-label="Mes raisons"></textarea><button class="alt" id="del">Effacer mon suivi</button></section></div>
+</main><nav></nav>
 <script>
-const $=i=>document.getElementById(i),base=()=>({n:0,best:0,d:"",why:"",days:[],tr:{}});let s=base();
-try{Object.assign(s,JSON.parse(localStorage.getItem("iffa")||"{}"))}catch(e){}
-const tasks=["Charge ton téléphone hors de la chambre.","Fais chaque prière à l’heure.","Fais 20 minutes de sport.","Supprime un contact ou un compte qui te tire vers le bas.","Lis quelques pages du Coran.","Passe un moment en famille.","Jeûne si ta santé le permet, ou fais une invocation sincère.","Parle à une personne de confiance."];
-function show(){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(s.d&&s.d!==td&&s.d!==y)s.n=0;s.best=Math.max(s.best,s.n);
-$("n").textContent=s.n;$("best").textContent="Record : "+s.best;$("why").value=s.why;
-const k=Math.min(s.days.length,40);$("task").textContent=k<40?"Prochaine action : "+tasks[k%tasks.length]:"Parcours terminé. Continue.";
-$("g").innerHTML=Array.from({length:40},(_,i)=>`<i class="${i<k?"on":""}">${i+1}</i>`).join("");
-$("stats").innerHTML=Object.entries(s.tr).sort((a,b)=>b[1]-a[1]).map(([a,b])=>`<p>${a} : ${b} fois</p>`).join("")||"<p>Note un déclencheur pour voir ce qui revient le plus.</p>";
-try{localStorage.setItem("iffa",JSON.stringify(s))}catch(e){}}
+const $=i=>document.getElementById(i),get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const tabs=[["home","🏠","Accueil"],["priere","🕌","Prière"],["coran","📖","Coran"],["habits","✅","Habitudes"],["iffa","🛡️","Iffa"]],pages=["home","priere","coran","habits","iffa","douas","tasbih","omra","ramadan"];
+document.querySelector("nav").innerHTML=tabs.map(t=>`<button data-go="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("");
+function go(id){pages.forEach(p=>$(p).hidden=p!==id);document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-current",x.dataset.go===id));scrollTo(0,0)}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));go("home");
+const C={Kaolack:[14.152,-16.073],Dakar:[14.716,-17.467],Diamniadio:[14.72,-17.18],Touba:[14.867,-15.883],"Thiès":[14.791,-16.926],"Saint-Louis":[16.018,-16.49],Ziguinchor:[12.568,-16.273]};
+$("city").innerHTML=Object.keys(C).map(c=>`<option>${c}</option>`).join("");$("city").value=get("city","Kaolack");
+const R=Math.PI/180,sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R),names=["Fajr","Lever du soleil","Dhuhr","Asr","Maghrib","Isha"];
+function times(day){const [la,lo]=C[$("city").value],base=Date.UTC(day.getFullYear(),day.getMonth(),day.getDate()),D=base/864e5-10957,g=357.529+.98560028*D,q=280.459+.98564736*D,L=q+1.915*sin(g)+.02*sin(2*g),e=23.439-36e-8*D,ra=Math.atan2(cos(e)*sin(L),cos(L))/R/15,eq=((q/15-ra)%24+36)%24-12,dc=Math.asin(sin(e)*sin(L))/R,noon=12-lo/15-eq,H=a=>Math.acos((-sin(a)-sin(dc)*sin(la))/(cos(dc)*cos(la)))/R/15,asr=-Math.atan(1/(1+Math.tan(Math.abs(la-dc)*R)))/R;
+return [noon-H(18),noon-H(.833),noon+1/60,noon+H(asr),noon+H(.833),noon+H(17)].map(h=>new Date(base+h*36e5))}
+const hm=d=>d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});let alerts=false,last="";
+function tick(){const now=new Date(),t=times(now);let i=t.findIndex((x,k)=>k!==1&&x>now),nx=t[i];if(i<0){i=0;nx=times(new Date(+now+864e5))[0]}
+const s=Math.floor((nx-now)/1000);$("next").textContent="Prochaine prière : "+names[i]+" à "+hm(nx);$("count").textContent=[s/3600,s%3600/60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
+$("mini").textContent="🕌 "+names[i]+" à "+hm(nx)+" · "+$("city").value;$("suh").textContent=hm(t[0]);$("ift").textContent=hm(t[4]);
+$("date").textContent=now.toLocaleDateString("fr-FR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});
+$("times").innerHTML=t.map((x,k)=>`<div class="row ${k===i?"on":""}"><span>${names[k]}</span><span>${hm(x)}</span></div>`).join("");
+const [la,lo]=C[$("city").value],dl=39.8262-lo,qb=(Math.atan2(sin(dl),cos(la)*Math.tan(21.4225*R)-sin(la)*cos(dl))/R+360)%360;$("qibla").textContent="🧭 Qibla : "+Math.round(qb)+"° depuis le nord";
+t.forEach((x,k)=>{const key=k+x.toDateString();if(alerts&&k!==1&&now>=x&&now-x<6e4&&last!==key){last=key;navigator.serviceWorker.ready.then(r=>r.showNotification("C’est l’heure de "+names[k]))}})}
+$("city").onchange=()=>{put("city",$("city").value);tick()};setInterval(tick,1000);tick();
+$("notif").onclick=async()=>{alerts="Notification"in window&&await Notification.requestPermission()==="granted";$("notif").textContent=alerts?"Alertes actives tant que l’application reste ouverte":"Alertes refusées ou non disponibles"};
+$("ics").onclick=()=>{const f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");let o=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Iffa//FR"];for(let j=0;j<30;j++)times(new Date(Date.now()+j*864e5)).forEach((x,k)=>{if(k!==1)o.push("BEGIN:VEVENT",`UID:${f(x)}-${k}@iffa`,"DTSTAMP:"+f(new Date()),"DTSTART:"+f(x),"DURATION:PT10M","SUMMARY:Prière "+names[k],"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Prière","TRIGGER:PT0M","END:VALARM","END:VEVENT")});o.push("END:VCALENDAR");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([o.join("\r\n")],{type:"text/calendar"}));a.download="prieres.ics";a.click()};
+async function api(path,key){let d=get(key,null);if(!d){d=(await(await fetch("https://api.alquran.cloud/v1/"+path)).json()).data;put(key,d)}return d}
+api("surah","surahs").then(l=>l.forEach(s=>{const b=document.createElement("button");b.className="item";b.textContent=`${s.number}. ${s.englishName} — ${s.name}`;b.onclick=()=>open_(s.number);$("list").append(b)})).catch(()=>$("list").textContent="Connecte-toi à Internet puis rouvre l’application pour charger le Coran.");
+async function open_(n){$("list").hidden=true;$("surah").hidden=false;scrollTo(0,0);const a=$("ayahs");a.textContent="Chargement…";try{const d=await api(`surah/${n}/editions/quran-uthmani,en.transliteration,fr.hamidullah`,"t"+n);a.textContent="";const add=(c,x)=>{const p=document.createElement("p");p.className=c;p.textContent=x;a.append(p)};add("src","Traduction : Muhammad Hamidullah. Phonétique à l’anglaise : « sh » se lit « ch », « oo » se lit « ou ». Source : alquran.cloud");d[0].ayahs.forEach((y,i)=>{add("ar",`${y.text} ﴿${y.numberInSurah.toLocaleString("ar-EG")}﴾`);add("ph",d[1].ayahs[i].text);add("fr",`${y.numberInSurah}. ${d[2].ayahs[i].text}`)})}catch(e){a.textContent="Pas de connexion. Réessaie plus tard."}}
+$("back").onclick=()=>{$("surah").hidden=true;$("list").hidden=false};
+$("dlist").innerHTML=[["Avant de manger","بِسْمِ اللَّهِ","Au nom d’Allah.","Bismillâh"],["Avant de dormir","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","En Ton nom, ô Allah, je meurs et je vis.","Bismika Allâhumma amoûtou wa ahyâ"],["Au réveil","الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ","Louange à Allah qui nous a rendu la vie ; vers Lui est le retour.","Al-hamdou lillâhi lladhî ahyânâ ba’da mâ amâtanâ wa ilayhi n-nouchoûr"],["En sortant de chez soi","بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","Je m’en remets à Allah ; il n’y a de force que par Lui.","Bismillâhi tawakkaltou ’ala Llâh, wa lâ hawla wa lâ qouwwata illâ billâh"],["Pour la chasteté","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى","Je Te demande la guidée, la piété, la chasteté et la suffisance.","Allâhumma innî as’alouka l-houdâ wa t-touqâ wa l-’afâfa wa l-ghinâ"],["Ici-bas et l’au-delà","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","Accorde-nous le bien ici-bas et dans l’au-delà, et protège-nous du Feu.","Rabbanâ âtinâ fi d-dounyâ hasanatan wa fi l-âkhirati hasanatan wa qinâ ’adhâba n-nâr"]].map(d=>`<section><h2>${d[0]}</h2><p class="ar" lang="ar">${d[1]}</p><p class="ph">${d[3]}</p>${d[2]}</section>`).join("");
+let c=get("tas",0);const bead=()=>{$("bead").textContent=c;put("tas",c)};bead();$("bead").onclick=()=>{c++;navigator.vibrate&&navigator.vibrate(c%33?20:200);bead()};$("zero").onclick=$("dhikr").onchange=()=>{c=0;bead()};
+const base=()=>({n:0,best:0,d:"",why:"",days:[],tr:{}});let s=Object.assign(base(),get("iffa",{}));
+const tasks=["Charge ton téléphone hors de la chambre.","Prie à l’heure.","Fais 20 minutes de sport.","Supprime un compte qui te tire vers le bas.","Lis quelques pages du Coran.","Passe un moment en famille.","Parle à une personne de confiance."];
+function show(){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(s.d&&s.d!==td&&s.d!==y)s.n=0;s.best=Math.max(s.best,s.n);$("n").textContent=s.n;$("best").textContent="Record : "+s.best;$("why").value=s.why;const k=Math.min(s.days.length,40);$("task").textContent=k<40?tasks[k%7]:"Parcours terminé.";$("g").innerHTML=Array.from({length:40},(_,i)=>`<i class="${i<k?"on":""}">${i+1}</i>`).join("");put("iffa",s)}
 $("why").oninput=e=>{s.why=e.target.value;show()};
-$("ok").onclick=()=>{const d=new Date().toDateString();if(s.d===d){$("msg").textContent="Déjà noté. Reviens demain.";return}s.d=d;s.n++;if(!s.days.includes(d))s.days.push(d);$("msg").textContent="Jour noté. Continue.";show()};
-$("ko").onclick=()=>{s.n=0;s.d="";$("msg").textContent="Une chute n’est pas la fin. Repends-toi et recommence. Note le déclencheur dans le Journal.";show()};
-$("add").onclick=()=>{const v=$("trig").value;s.tr[v]=(s.tr[v]||0)+1;show()};
-let sure=false;$("del").onclick=()=>{if(!sure){sure=true;$("del").textContent="Appuie encore pour confirmer";return}sure=false;s=base();$("del").textContent="Effacer mes données";show()};
-let iv;$("sos").onclick=()=>{$("aide").hidden=false;let r=180;clearInterval(iv);iv=setInterval(()=>{r--;$("t").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");if(!r){clearInterval(iv);$("t").textContent="Bien joué."}},1000)};
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>{x.setAttribute("aria-current",x===b);$("v"+x.dataset.v).hidden=x!==b});scrollTo(0,0)});
+$("ok").onclick=()=>{const d=new Date().toDateString();if(s.d!==d){s.d=d;s.n++;s.days.push(d);show()}$("msg").textContent="Jour noté. Continue."};
+$("ko").onclick=()=>{s.n=0;s.d="";$("msg").textContent="Une chute n’est pas la fin. Repends-toi et recommence.";show()};
+let sure;$("del").onclick=()=>{if(!sure){sure=1;$("del").textContent="Appuie encore pour confirmer";return}sure=0;s=base();$("del").textContent="Effacer mon suivi";show()};
+let iv;$("sos").onclick=()=>{$("aide").hidden=false;let r=180;clearInterval(iv);iv=setInterval(()=>{r--;$("t").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");if(!r){clearInterval(iv);$("t").textContent="bien joué"}},1000)};
 show();
+const H=["🕌 Salat","📖 Coran","📿 Dhikr","💛 Sadaqa"];let hb=get("habits",{});
+function habits(){const k=new Date().toDateString(),done=hb[k]||[];let n=0,d=new Date();if(!done.length)d=new Date(d-864e5);while((hb[d.toDateString()]||[]).length){n++;d=new Date(d-864e5)}$("streak").textContent=n;$("ring").style.background=`conic-gradient(#c9bbff ${done.length*90}deg,#ffffff33 0)`;$("hlist").innerHTML="";H.forEach(x=>{const b=document.createElement("button");b.className="item";b.textContent=x+(done.includes(x)?"  ✔":"  ○");b.onclick=()=>{hb[k]=done.includes(x)?done.filter(y=>y!==x):[...done,x];put("habits",hb);habits()};$("hlist").append(b)})}habits();
+let om=get("omra",{goal:2500000,saved:0});const fc=v=>v.toLocaleString("fr-FR")+" FCFA";
+function omra(){$("saved").textContent=fc(om.saved);$("goal").value=om.goal;$("bar").value=om.goal?om.saved/om.goal*100:0;$("left").textContent="Reste : "+fc(Math.max(om.goal-om.saved,0));put("omra",om)}omra();
+$("goal").onchange=()=>{om.goal=Math.max(+$("goal").value||0,0);omra()};$("addm").onclick=()=>{om.saved+=Math.max(+$("amt").value||0,0);$("amt").value="";omra()};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
